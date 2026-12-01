@@ -2,6 +2,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Hide Alpine x-show elements until Alpine boots (otherwise modals flash on load). */
+[x-cloak] { display: none !important; }
+
 @theme {
   --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Nunito", ui-sans-serif, system-ui, sans-serif;

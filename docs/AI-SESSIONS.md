@@ -13,8 +13,7 @@ Last updated: 2026-11-05.
 1. **Contact form end-to-end test.** After the mail config fix (`08cb3f7`) and SPF/DMARC tightening, nobody confirmed a live form submission reaches the admin inbox (not spam). Prod `.env` needs real Hostinger SMTP values (`MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_PORT`, `MAIL_FROM_ADDRESS` on the domain).
 2. **DMARC `p=reject`.** DMARC set to `p=quarantine` on 2026-10-03. After ~2 weeks of clean Cloudflare DMARC reports, move to `p=reject`. Due.
 3. **Cloudflare leftovers.** Confirm "Block AI bots" toggle is on. `hub.omartahersaad.com` is an unproxied A record exposing an origin IP: delete or proxy if unused. `autoconfig`/`autodiscover` still proxied (only breaks mail-client autosetup).
-4. **Phone flags on prod.** Hostinger CDN image optimization resizes the intl-tel-input flag sprite (5652px → 1600px wide). Turn it off in hPanel, then purge Hostinger CDN.
-5. **Composer platform pin.** `composer.json` pins `8.4.25`; server PHP is `8.4.19`. Lower pin to `8.4.19` if a package ever needs > 8.4.19 and the server install fails.
+4. **Composer platform pin.** `composer.json` pins `8.4.25`; server PHP is `8.4.19`. Lower pin to `8.4.19` if a package ever needs > 8.4.19 and the server install fails.
 
 ## Sessions
 
@@ -66,4 +65,5 @@ Last updated: 2026-11-05.
 - Flash alert (`partials/show-alerts`) was `position:absolute; z-index:1`, rendered before the hero (`z-10`) → hero ate clicks and mousemove (tilt). Now `position:fixed; z-index:1060` in `resources/sass/app.scss`. Close button was Bootstrap 4 `data-dismiss`; now BS5 `btn-close` + `data-bs-dismiss`.
 - "Please verify that you are not a robot" replaced (reCAPTCHA v3 is invisible): missing token → "security check didn't load, refresh"; expired `form_ts` → "page open too long, refresh"; low score → "couldn't send, wait a minute". EN + AR.
 - Phone "must be a number": form is `novalidate`, so numbers intl-tel-input judged invalid were posted raw (spaces). Rule now regex `^\+?[0-9\s().-]{6,30}$`. `utilsScript` pointed at v8.4.6 utils while the lib is v17.0.16 → now jsDelivr 17.0.16.
-- Flags broken on prod only: Hostinger CDN (`x-hcdn`) converts `/build/assets/flags*.png` to webp and shrinks it from 5652×15 to 1600×4 → sprite offsets wrong. Needs CDN image optimization off (hPanel) or a code workaround.
+- Flags broken on prod only: Hostinger CDN (`x-hcdn`) converts `/build/assets/flags*.png` to webp and shrinks it from 5652×15 to 1600×4 → sprite offsets wrong. Fixed 2026-12-01: Hostinger CDN image optimization turned off in hPanel, then Cloudflare cache purged for both sprite URLs (Cloudflare had cached the webp for 30 days).
+- Modal flashed on every load: `x-cloak` was used but no `[x-cloak]{display:none}` rule existed; added to `resources/css/landing.css`.
