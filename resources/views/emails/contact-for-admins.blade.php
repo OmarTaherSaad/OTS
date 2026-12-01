@@ -1,24 +1,29 @@
 @component('mail::message')
-    New message from omartahersaad.com
+New message from omartahersaad.com
 
+الاسم: {{ $name }}
 
-    الاسم: {{ $name }}
-    <hr>
-    الايميل: {{ $email }}
-    <hr>
-    رقم الموبايل: {{ $phone }}
-    <hr>
-    عنوان الرسالة: {{ $subject }}
-    <hr>
-    الرسالة:
-    @component('mail::panel')
-        {{ $message }}
-    @endcomponent
+---
 
+الايميل: {{ $email }}
 
-    التاريخ: {{ $date ?? 'N/A' }}
-    <hr>
+---
 
-    <br><br>
-    {{ config('app.name') }}
+رقم الموبايل: {{ $phone }}
+
+---
+
+عنوان الرسالة: {{ $subject }}
+
+---
+
+الرسالة:
+
+@component('mail::panel')
+{{ $message }}
+@endcomponent
+
+التاريخ: {{ $date ?? 'N/A' }}
+
+{{ config('app.name') }}
 @endcomponent
