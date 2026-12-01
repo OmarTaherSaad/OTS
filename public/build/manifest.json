@@ -126,7 +126,7 @@
     "src": "node_modules/lineicons/dist/d495aba62101f856c80f.eot"
   },
   "resources/css/landing.css": {
-    "file": "assets/landing-B_kPF0lP.css",
+    "file": "assets/landing-CZMrUKxS.css",
     "src": "resources/css/landing.css",
     "isEntry": true,
     "name": "landing",
@@ -135,7 +135,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-CQ2Ph8TZ.js",
+    "file": "assets/app-iwWa7__9.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -147,7 +147,7 @@
     ]
   },
   "resources/js/entrance-card-scanner.js": {
-    "file": "assets/entrance-card-scanner-Bn8uBA9D.js",
+    "file": "assets/entrance-card-scanner-ByKXTnQv.js",
     "name": "entrance-card-scanner",
     "src": "resources/js/entrance-card-scanner.js",
     "isEntry": true
@@ -197,7 +197,7 @@
     ]
   },
   "resources/sass/app.scss": {
-    "file": "assets/app-DloCCAdx.css",
+    "file": "assets/app-CNt6bS9a.css",
     "src": "resources/sass/app.scss",
     "isEntry": true,
     "name": "app",
