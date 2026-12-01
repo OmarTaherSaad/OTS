@@ -10,10 +10,9 @@ Last updated: 2026-11-05.
 
 ## Open items (start here)
 
-1. **Contact form end-to-end test.** After the mail config fix (`08cb3f7`) and SPF/DMARC tightening, nobody confirmed a live form submission reaches the admin inbox (not spam). Prod `.env` needs real Hostinger SMTP values (`MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_PORT`, `MAIL_FROM_ADDRESS` on the domain).
-2. **DMARC `p=reject`.** DMARC set to `p=quarantine` on 2026-10-03. After ~2 weeks of clean Cloudflare DMARC reports, move to `p=reject`. Due.
-3. **Cloudflare leftovers.** Confirm "Block AI bots" toggle is on. `hub.omartahersaad.com` is an unproxied A record exposing an origin IP: delete or proxy if unused. `autoconfig`/`autodiscover` still proxied (only breaks mail-client autosetup).
-4. **Composer platform pin.** `composer.json` pins `8.4.25`; server PHP is `8.4.19`. Lower pin to `8.4.19` if a package ever needs > 8.4.19 and the server install fails.
+1. **DMARC `p=reject`.** DMARC set to `p=quarantine` on 2026-10-03. After ~2 weeks of clean Cloudflare DMARC reports, move to `p=reject`. Due.
+2. **Cloudflare leftovers.** Confirm "Block AI bots" toggle is on. `hub.omartahersaad.com` is an unproxied A record exposing an origin IP: delete or proxy if unused. `autoconfig`/`autodiscover` still proxied (only breaks mail-client autosetup).
+3. **Composer platform pin.** `composer.json` pins `8.4.25`; server PHP is `8.4.19`. Lower pin to `8.4.19` if a package ever needs > 8.4.19 and the server install fails.
 
 ## Sessions
 
@@ -67,3 +66,4 @@ Last updated: 2026-11-05.
 - Phone "must be a number": form is `novalidate`, so numbers intl-tel-input judged invalid were posted raw (spaces). Rule now regex `^\+?[0-9\s().-]{6,30}$`. `utilsScript` pointed at v8.4.6 utils while the lib is v17.0.16 → now jsDelivr 17.0.16.
 - Flags broken on prod only: Hostinger CDN (`x-hcdn`) converts `/build/assets/flags*.png` to webp and shrinks it from 5652×15 to 1600×4 → sprite offsets wrong. Fixed 2026-12-01: Hostinger CDN image optimization turned off in hPanel, then Cloudflare cache purged for both sprite URLs (Cloudflare had cached the webp for 30 days).
 - Modal flashed on every load: `x-cloak` was used but no `[x-cloak]{display:none}` rule existed; added to `resources/css/landing.css`.
+- Contact form end-to-end (old open item 1): 500 on submit. Cause: `MAIL_PORT=587` with `MAIL_ENCRYPTION=ssl` (→ `smtps`, implicit TLS). Set prod `MAIL_PORT=465`. Live submit now lands in inbox. Admin email showed raw `<hr>`/`<table>`: 4-space indent in markdown template = code block; dedented (`a79bb1d`).
