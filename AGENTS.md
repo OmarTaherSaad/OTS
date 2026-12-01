@@ -9,7 +9,7 @@ Canonical context for AI coding agents. Human version: `docs/GUIDE.md`. Session 
 
 ## Stack facts
 
-- Laravel 12 (12.69.x), PHP 8.4. `composer.json` `config.platform.php` = `8.4.25` to match Hostinger. Bump both together or not at all.
+- Laravel 12 (12.74.x), PHP 8.4. `composer.json` `config.platform.php` = `8.4.25` to match Hostinger. Bump both together or not at all.
 - Vite 7 + `laravel-vite-plugin` + Tailwind 4 + Sass. Landing uses Alpine 3; legacy pages use Bootstrap 5 + jQuery; Vue 3 only for the helpdesk QR scanner.
 - `vite.config.js` reads `APP_URL` from `.env` and `process.exit(1)` if missing.
 - `fs-extra` is a direct devDependency because `@tsparticles/engine` install script imports it. Removing it breaks `npm ci`.

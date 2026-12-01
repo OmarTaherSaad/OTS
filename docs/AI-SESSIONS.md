@@ -15,8 +15,6 @@ Last updated: 2026-11-05.
 3. **DMARC `p=reject`.** DMARC set to `p=quarantine` on 2026-10-03. After ~2 weeks of clean Cloudflare DMARC reports, move to `p=reject`. Due.
 4. **Cloudflare leftovers.** Confirm "Block AI bots" toggle is on. `hub.omartahersaad.com` is an unproxied A record exposing an origin IP: delete or proxy if unused. `autoconfig`/`autodiscover` still proxied (only breaks mail-client autosetup).
 5. **Composer platform pin.** `composer.json` pins `8.4.25`; server PHP is `8.4.19`. Lower pin to `8.4.19` if a package ever needs > 8.4.19 and the server install fails.
-6. Dependabot moderate alert flagged 2026-10-04 (`/security/dependabot/225`), not reviewed.
-7. Commit `843f6e4` (docs) is local-only, not pushed. Pushing `master` deploys.
 
 ## Sessions
 
@@ -56,3 +54,9 @@ Last updated: 2026-11-05.
 ### 2026-11-05 — This handoff
 - Added this file, committed `.claude/rules/` (shared Claude rules). `.claude/settings.local.json` stays local (gitignored).
 - Claude memory dir for this project was empty; nothing else to export.
+
+### 2026-12-01 — Dependabot alerts
+- Closed all 7 open alerts (npm, transitive): bumped `overrides` `fast-uri` 3.1.9 and `postcss-selector-parser` 7.1.6; `vue` lock → 3.5.46 (fixes `@vue/server-renderer`). `npm audit fix` also cleared vite, follow-redirects, serialize-javascript (`95b2419`).
+- `composer audit` showed Laravel + Symfony 7.4 advisories: `laravel/framework` → 12.74.0, Symfony http-foundation/http-kernel/routing/mailer/mime → 7.4.2x (`469358f`).
+- Push first rejected: 5 Dependabot PRs had merged on remote. Rebased, regenerated lockfiles on top. Deployed; both audits clean, 0 open alerts.
+- Gotcha: `npm run build` locally rewrites tracked `public/build`; revert it before committing (CI rebuilds).
