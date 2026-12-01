@@ -872,10 +872,13 @@ body.loading #axiosModal {
 }
 
 .main-alert {
-    position: absolute;
-    right: 5%;
-    width: 90%;
-    z-index: 1;
+    // ponytail: fixed above landing navbar (z-50) and hero (z-10) so it stays clickable
+    position: fixed;
+    top: 5.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 40rem);
+    z-index: 1060;
 }
 /*------/ Back to top button /------*/
 

@@ -132,11 +132,14 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'phone' => [
+            'regex' => 'Please enter a valid phone number, like +20 100 123 4567.',
+        ],
         'g-recaptcha-response' => [
-            'required' => 'Please verify that you are not a robot.',
+            'required' => 'The security check didn\'t load. Please refresh the page and try again.',
         ],
         'h-captcha-response' => [
-            'required' => 'Please verify that you are not a robot.',
+            'required' => 'The security check didn\'t load. Please refresh the page and try again.',
         ],
 
     ],

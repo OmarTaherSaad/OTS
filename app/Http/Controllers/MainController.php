@@ -348,7 +348,7 @@ class MainController extends Controller
     {
         $request->validate([
             "name" => "required|string|between:2,100",
-            "phone" => "required|numeric",
+            "phone" => ["required", "string", "max:30", "regex:/^\+?[0-9\s().-]{6,30}$/"],
             "email" => "required|email",
             "subject" => "required|min:5|max:200",
             "message" => "required|min:10|max:1000",
@@ -365,7 +365,7 @@ class MainController extends Controller
 
         if (! $guard->issuedAtIsValid($request->input('form_ts'), time())) {
             return back()
-                ->withErrors(['g-recaptcha-response' => __('validation.custom.g-recaptcha-response.required')])
+                ->withErrors(['g-recaptcha-response' => __('This page was open too long. Please refresh it and send your message again.')])
                 ->withInput();
         }
 
@@ -377,7 +377,7 @@ class MainController extends Controller
 
         if (! $recaptcha->passes($request->input('g-recaptcha-response'), $request->ip())) {
             return back()
-                ->withErrors(['g-recaptcha-response' => __('validation.custom.g-recaptcha-response.required')])
+                ->withErrors(['g-recaptcha-response' => __("We couldn't send your message. Please wait a minute and try again.")])
                 ->withInput();
         }
 

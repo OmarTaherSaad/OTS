@@ -67,7 +67,7 @@ const inputs = document.querySelectorAll("input[type='tel']");
 inputs.forEach(function (input) {
     var iti = intlTelInput(input, {
         utilsScript:
-            "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/js/utils.js",
+            "https://cdn.jsdelivr.net/npm/intl-tel-input@17.0.16/build/js/utils.js", // keep version in sync with package.json
         // Render the list in <body>: inside the landing form, backdrop-filter and
         // transformed ancestors blur it (mobile already does this, and looks fine).
         dropdownContainer: document.body,

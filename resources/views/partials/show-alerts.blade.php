@@ -3,7 +3,7 @@
 <div class="main-alert alert alert-success alert-dismissible fade show {{ App::getLocale() == 'ar' ? 'text-right' : '' }}"
 	role="alert">
 
-	<button type="button" class="close" data-dismiss="alert">×</button>
+	<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 
 	<strong>{{ $message }}</strong>
 
@@ -17,7 +17,7 @@
 <div class="main-alert alert alert-danger alert-dismissible fade show {{ App::getLocale() == 'ar' ? 'text-right' : '' }}"
 	role="alert">
 
-	<button type="button" class="close" data-dismiss="alert">×</button>
+	<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 	<strong>
 		<ul>
 			@foreach ($errors->all() as $error)
@@ -34,7 +34,7 @@
 <div class="main-alert alert alert-danger alert-dismissible fade show {{ App::getLocale() == 'ar' ? 'text-right' : '' }}"
 	role="alert">
 
-	<button type="button" class="close" data-dismiss="alert">×</button>
+	<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 
 	<strong>{{ $message }}</strong>
 
@@ -49,7 +49,7 @@
 <div class="main-alert alert alert-warning alert-dismissible fade show {{ App::getLocale() == 'ar' ? 'text-right' : '' }}"
 	role="alert">
 
-	<button type="button" class="close" data-dismiss="alert">×</button>
+	<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 
 	<strong>{{ $message }}</strong>
 
@@ -64,7 +64,7 @@
 <div class="main-alert alert alert-info alert-dismissible fade show {{ App::getLocale() == 'ar' ? 'text-right' : '' }}"
 	role="alert">
 
-	<button type="button" class="close" data-dismiss="alert">×</button>
+	<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 
 	<strong>{{ $message }}</strong>
 
