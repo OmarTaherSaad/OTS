@@ -66,7 +66,7 @@ resources/
   data/linkedin-profile.json            Bundled LinkedIn seed (fallback)
 storage/app/skills.json                 Skills list shown on the site (tracked in git)
 routes/web.php                          All web routes
-routes/console.php                      Daily schedule: linkedin:sync-experience
+routes/console.php                      Schedule: daily linkedin:sync-experience, per-minute queue:work (needs hPanel cron)
 deploy.sh                               Server-side deploy script (tracked on purpose)
 .github/workflows/deployToProduction.yml
 tests/                                  Contact form + reCAPTCHA tests

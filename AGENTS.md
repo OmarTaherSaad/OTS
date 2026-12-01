@@ -65,6 +65,7 @@ Mail::to($request->input('email'))->send(...);
 - `deploy.sh` is tracked on purpose (was gitignored once). Keep it tracked.
 - Never hand-commit to `deploy`.
 - Pushing to `master` deploys to production. Do not push unless the user asks.
+- Queue + scheduler: no supervisor on Hostinger. One hPanel cron runs `schedule:run` every minute; `routes/console.php` starts `queue:work --stop-when-empty --max-time=50 --tries=3` each minute. Without that cron, `QUEUE_CONNECTION=database` mail never sends (use `sync`).
 
 ## Commands
 

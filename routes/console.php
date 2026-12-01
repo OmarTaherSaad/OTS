@@ -19,3 +19,8 @@ Artisan::command('inspire', function () {
 })->describe('Display an inspiring quote');
 
 Schedule::command('linkedin:sync-experience')->daily();
+
+// Shared hosting has no supervisor: cron runs schedule:run every minute and this drains the queue.
+Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')
+    ->everyMinute()
+    ->withoutOverlapping();
