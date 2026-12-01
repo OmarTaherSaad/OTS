@@ -10,10 +10,10 @@ Last updated: 2026-11-05.
 
 ## Open items (start here)
 
-1. **Prod queue.** `jobs` table had ~3.7K rows on 2026-10-05: contact mails are queued (`ShouldQueue`) and prod likely has `QUEUE_CONNECTION=database` with no worker. Recommended fix: set `QUEUE_CONNECTION=sync` in prod `.env`, then `php artisan config:cache`. Alternative: cron `queue:work --stop-when-empty --max-time=50`. Clear stale backlog first or the inbox gets flooded. Unconfirmed whether done.
-2. **Contact form end-to-end test.** After the mail config fix (`08cb3f7`) and SPF/DMARC tightening, nobody confirmed a live form submission reaches the admin inbox (not spam). Prod `.env` needs real Hostinger SMTP values (`MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_PORT`, `MAIL_FROM_ADDRESS` on the domain).
-3. **DMARC `p=reject`.** DMARC set to `p=quarantine` on 2026-10-03. After ~2 weeks of clean Cloudflare DMARC reports, move to `p=reject`. Due.
-4. **Cloudflare leftovers.** Confirm "Block AI bots" toggle is on. `hub.omartahersaad.com` is an unproxied A record exposing an origin IP: delete or proxy if unused. `autoconfig`/`autodiscover` still proxied (only breaks mail-client autosetup).
+1. **Contact form end-to-end test.** After the mail config fix (`08cb3f7`) and SPF/DMARC tightening, nobody confirmed a live form submission reaches the admin inbox (not spam). Prod `.env` needs real Hostinger SMTP values (`MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_PORT`, `MAIL_FROM_ADDRESS` on the domain).
+2. **DMARC `p=reject`.** DMARC set to `p=quarantine` on 2026-10-03. After ~2 weeks of clean Cloudflare DMARC reports, move to `p=reject`. Due.
+3. **Cloudflare leftovers.** Confirm "Block AI bots" toggle is on. `hub.omartahersaad.com` is an unproxied A record exposing an origin IP: delete or proxy if unused. `autoconfig`/`autodiscover` still proxied (only breaks mail-client autosetup).
+4. **Phone flags on prod.** Hostinger CDN image optimization resizes the intl-tel-input flag sprite (5652px → 1600px wide). Turn it off in hPanel, then purge Hostinger CDN.
 5. **Composer platform pin.** `composer.json` pins `8.4.25`; server PHP is `8.4.19`. Lower pin to `8.4.19` if a package ever needs > 8.4.19 and the server install fails.
 
 ## Sessions
@@ -46,7 +46,7 @@ Last updated: 2026-11-05.
 ### 2026-10-05 — Scheduler / jobs table
 - `schedule:run` saying "No scheduled commands are ready" is normal: only `linkedin:sync-experience` daily at 00:00. Check with `php artisan schedule:list`.
 - Hostinger cron should use the 8.4 binary: `* * * * * cd ~/public_html && /usr/bin/php8.4 artisan schedule:run >> /dev/null 2>&1`.
-- `jobs` backlog: see open item 1. `jobs.created_at` is a unix int; prune with `DB::table('jobs')->where('created_at','<', now()->subYear()->timestamp)->delete()` (preview with `->count()` first).
+- `jobs` backlog: resolved 2026-12-01 (queue → sync). `jobs.created_at` is a unix int; prune with `DB::table('jobs')->where('created_at','<', now()->subYear()->timestamp)->delete()` (preview with `->count()` first).
 
 ### 2026-10-16 — Docs
 - Added `AGENTS.md` (AI context), `docs/GUIDE.md` (human guide), refreshed `README.md`, `CLAUDE.md` → `@AGENTS.md` (`843f6e4`, not pushed).
@@ -60,3 +60,10 @@ Last updated: 2026-11-05.
 - `composer audit` showed Laravel + Symfony 7.4 advisories: `laravel/framework` → 12.74.0, Symfony http-foundation/http-kernel/routing/mailer/mime → 7.4.2x (`469358f`).
 - Push first rejected: 5 Dependabot PRs had merged on remote. Rebased, regenerated lockfiles on top. Deployed; both audits clean, 0 open alerts.
 - Gotcha: `npm run build` locally rewrites tracked `public/build`; revert it before committing (CI rebuilds).
+- Prod queue (old open item 1): `jobs` = 0, `failed_jobs` = 0, no crontab → no worker. Set prod `QUEUE_CONNECTION=sync` + `config:cache` (backup `.env.bak-2026-12-01`). Scheduler also not running (no cron); LinkedIn sync only runs on deploy. Check hPanel cron before adding one.
+
+### 2026-12-01 — Alert overlay, captcha copy, phone validation, flag sprite
+- Flash alert (`partials/show-alerts`) was `position:absolute; z-index:1`, rendered before the hero (`z-10`) → hero ate clicks and mousemove (tilt). Now `position:fixed; z-index:1060` in `resources/sass/app.scss`. Close button was Bootstrap 4 `data-dismiss`; now BS5 `btn-close` + `data-bs-dismiss`.
+- "Please verify that you are not a robot" replaced (reCAPTCHA v3 is invisible): missing token → "security check didn't load, refresh"; expired `form_ts` → "page open too long, refresh"; low score → "couldn't send, wait a minute". EN + AR.
+- Phone "must be a number": form is `novalidate`, so numbers intl-tel-input judged invalid were posted raw (spaces). Rule now regex `^\+?[0-9\s().-]{6,30}$`. `utilsScript` pointed at v8.4.6 utils while the lib is v17.0.16 → now jsDelivr 17.0.16.
+- Flags broken on prod only: Hostinger CDN (`x-hcdn`) converts `/build/assets/flags*.png` to webp and shrinks it from 5652×15 to 1600×4 → sprite offsets wrong. Needs CDN image optimization off (hPanel) or a code workaround.
