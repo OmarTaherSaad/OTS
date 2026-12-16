@@ -9,7 +9,7 @@
 @endphp
 <div class="flex flex-col gap-3 mb-12 reveal {{ $alignClass }}">
     @if ($eyebrow)
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-brand-500/10 text-brand-600 dark:text-brand-300 ring-1 ring-brand-500/20">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-brand-500/10 text-brand-700 dark:text-brand-300 ring-1 ring-brand-500/20">
             <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
             {{ $eyebrow }}
         </span>

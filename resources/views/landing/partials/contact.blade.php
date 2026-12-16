@@ -21,7 +21,7 @@
                     <span class="gradient-text block">Let's ship it.</span>
                 </h2>
                 <p class="text-lg text-white/70 max-w-lg mb-8 leading-relaxed">
-                    {{ __("It's hard to answer immediately, but I will do as fast as possible") }}. Usually within 24 hours on business days.
+                    {{ __("It's hard to answer immediately, but I will do as fast as possible") }}.
                 </p>
 
                 <ul class="space-y-3 max-w-md text-white/80">
@@ -55,8 +55,9 @@
                                 <input
                                     id="contact-name"
                                     class="w-full px-4 py-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-white placeholder-white/30 focus:ring-2 focus:ring-brand-500 focus:bg-white/10 outline-none transition-all {{ $errors->has('name') ? 'ring-red-500/60' : '' }}"
-                                    type="text" name="name" value="{{ old('name') }}" placeholder="Your name" required>
-                                @error('name')<div class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
+                                    type="text" name="name" value="{{ old('name') }}" placeholder="Your name" required
+                                    aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}" @if ($errors->has('name')) aria-describedby="contact-name-error" @endif>
+                                @error('name')<div id="contact-name-error" role="alert" class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
                             </div>
 
                             <div>
@@ -64,7 +65,9 @@
                                 <input
                                     id="contact-phone"
                                     class="w-full px-4 py-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-white placeholder-white/30 focus:ring-2 focus:ring-brand-500 focus:bg-white/10 outline-none transition-all"
-                                    type="tel" name="phone" value="{{ old('phone') }}" required>
+                                    type="tel" name="phone" value="{{ old('phone') }}" required
+                                    aria-invalid="{{ $errors->has('phone') ? 'true' : 'false' }}" @if ($errors->has('phone')) aria-describedby="contact-phone-error" @endif>
+                                @error('phone')<div id="contact-phone-error" role="alert" class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
                             </div>
 
                             <div>
@@ -72,8 +75,9 @@
                                 <input
                                     id="contact-email"
                                     class="w-full px-4 py-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-white placeholder-white/30 focus:ring-2 focus:ring-brand-500 focus:bg-white/10 outline-none transition-all {{ $errors->has('email') ? 'ring-red-500/60' : '' }}"
-                                    type="email" name="email" value="{{ old('email') }}" placeholder="you@company.com" required>
-                                @error('email')<div class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
+                                    type="email" name="email" value="{{ old('email') }}" placeholder="you@company.com" required
+                                    aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}" @if ($errors->has('email')) aria-describedby="contact-email-error" @endif>
+                                @error('email')<div id="contact-email-error" role="alert" class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
                             </div>
 
                             <div class="sm:col-span-2">
@@ -81,8 +85,9 @@
                                 <input
                                     id="contact-subject"
                                     class="w-full px-4 py-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-white placeholder-white/30 focus:ring-2 focus:ring-brand-500 focus:bg-white/10 outline-none transition-all {{ $errors->has('subject') ? 'ring-red-500/60' : '' }}"
-                                    type="text" name="subject" value="{{ old('subject') }}" minlength="5" placeholder="Project idea, question, etc." required>
-                                @error('subject')<div class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
+                                    type="text" name="subject" value="{{ old('subject') }}" minlength="5" placeholder="Project idea, question, etc." required
+                                    aria-invalid="{{ $errors->has('subject') ? 'true' : 'false' }}" @if ($errors->has('subject')) aria-describedby="contact-subject-error" @endif>
+                                @error('subject')<div id="contact-subject-error" role="alert" class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
                             </div>
 
                             <div class="sm:col-span-2">
@@ -90,13 +95,14 @@
                                 <textarea
                                     id="contact-message"
                                     class="w-full px-4 py-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-white placeholder-white/30 focus:ring-2 focus:ring-brand-500 focus:bg-white/10 outline-none transition-all resize-none {{ $errors->has('message') ? 'ring-red-500/60' : '' }}"
-                                    name="message" rows="5" minlength="10" placeholder="Tell me what you're building...">{{ old('message') }}</textarea>
-                                @error('message')<div class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
+                                    name="message" rows="5" minlength="10" placeholder="Tell me what you're building..."
+                                    aria-invalid="{{ $errors->has('message') ? 'true' : 'false' }}" @if ($errors->has('message')) aria-describedby="contact-message-error" @endif>{{ old('message') }}</textarea>
+                                @error('message')<div id="contact-message-error" role="alert" class="mt-1 text-xs text-red-300">{{ $message }}</div>@enderror
                             </div>
 
                             <div class="sm:col-span-2">
                                 <button type="submit"
-                                        class="w-full px-6 py-4 rounded-xl font-bold text-base bg-gradient-to-r from-brand-500 to-accent-500 bg-[length:200%_100%] hover:bg-[position:100%_0] text-white shadow-lg shadow-brand-500/30 hover:shadow-xl hover:-translate-y-0.5 transition-all focus-ring">
+                                        class="w-full px-6 py-4 rounded-xl font-bold text-base bg-gradient-to-r from-brand-700 to-accent-700 bg-[length:200%_100%] hover:bg-[position:100%_0] text-white shadow-lg shadow-brand-500/30 hover:shadow-xl hover:-translate-y-0.5 transition-all focus-ring">
                                     @lang('Send Message')
                                     <svg class="inline-block w-5 h-5 ml-2 -mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                         <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L14.6 11H3a1 1 0 110-2h11.6l-4.3-4.3a1 1 0 010-1.4z"/>
@@ -106,9 +112,9 @@
                         </div>
                         @include('partials.contact-guard-fields')
                         @error('g-recaptcha-response')
-                            <p class="mt-3 text-xs text-red-300 text-center">{{ $message }}</p>
+                            <p role="alert" class="mt-3 text-xs text-red-300 text-center">{{ $message }}</p>
                         @enderror
-                        <p class="mt-4 text-xs text-white/40 text-center">
+                        <p class="mt-4 text-xs text-white/60 text-center">
                             Protected by reCAPTCHA. Your information stays private.
                         </p>
                     </form>

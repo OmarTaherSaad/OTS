@@ -6,7 +6,7 @@ They stay local at `~/.claude/projects/-Users-ots-Documents-Projects-Personal-OT
 
 Read `AGENTS.md` first for stable facts. This file covers history and open items.
 
-Last updated: 2026-11-05.
+Last updated: 2026-12-16.
 
 ## Open items (start here)
 
@@ -67,3 +67,12 @@ Last updated: 2026-11-05.
 - Flags broken on prod only: Hostinger CDN (`x-hcdn`) converts `/build/assets/flags*.png` to webp and shrinks it from 5652×15 to 1600×4 → sprite offsets wrong. Fixed 2026-12-01: Hostinger CDN image optimization turned off in hPanel, then Cloudflare cache purged for both sprite URLs (Cloudflare had cached the webp for 30 days).
 - Modal flashed on every load: `x-cloak` was used but no `[x-cloak]{display:none}` rule existed; added to `resources/css/landing.css`.
 - Contact form end-to-end (old open item 1): 500 on submit. Cause: `MAIL_PORT=587` with `MAIL_ENCRYPTION=ssl` (→ `smtps`, implicit TLS). Set prod `MAIL_PORT=465`. Live submit now lands in inbox. Admin email showed raw `<hr>`/`<table>`: 4-space indent in markdown template = code block; dedented (`a79bb1d`).
+
+### 2026-12-16 — Landing audit: 20 findings (perf, a11y, contrast), uncommitted
+- Critical: project `<img onload>` looped (~150k loads/0.8 s in Chromium) → `this.onload=null;` first. Pricing/hero CTAs now `?subject=...#contact`; `setupAnchorLinks()` in `landing.js` intercepts same-page links (no reload, prefills subject, `pushState`, uses `getElementById`, so odd hrefs cannot throw). Lenis only supplies the scroll.
+- Contrast: gradient fills use `brand-700 → accent-700` (>= 5.08:1 with white); `.gradient-text` uses 700 stops on light surfaces, 500 stops in dark mode / `#home` / `#contact`; link text `brand-700`; `ink-400` text → `ink-500`; `dark:ink-500` → `dark:ink-400`; Expert badge `lime-800`.
+- A11y: experience tabs follow APG (roving tabindex, arrows/Home/End, id/aria-controls/labelledby); `aria-pressed` on toggles + theme button; lightbox focus move/trap/restore; marquee pause button + alt names from filenames; contact `aria-invalid`/`aria-describedby`/`role=alert` (+ phone error, `forms.js`); typewriter sr-only text.
+- Perf: `.reveal` hidden only under `html.js`; blobs lose `will-change`; `gradient-text` no longer animates; sections toggle `data-offscreen` (IntersectionObserver) to pause animations.
+- Misc: image width/height, 44px targets, no 10/11px text, `min-h-svh`, "8+ years", single "24 hours" line. "Book a Call" now goes to `#contact` with subject "Discovery call".
+- Tests: `tests/Feature/LandingPageTest.php`. Gotcha: a symlinked `vendor/` in a worktree makes `Tests\` and `base_path()` resolve to the main checkout; use `cp -cR` instead.
+- Not verified: smooth Lenis scroll (Browser pane throttles rAF) and real-keyboard Tab through the modal; no Playwright installed. Logic checked via JS in the pane.

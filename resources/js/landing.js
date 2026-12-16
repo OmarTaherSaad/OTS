@@ -11,9 +11,12 @@ Alpine.plugin(collapse);
 // Mirror legacy `body.dark-mode` (managed by resources/js/app.js) onto `html.dark`
 // so Tailwind v4 `dark:` variants stay in sync with the existing toggle + storage.
 const root = document.documentElement;
+root.classList.add('js');
 
 function syncDarkFromBody() {
-    root.classList.toggle('dark', document.body.classList.contains('dark-mode'));
+    const isDark = document.body.classList.contains('dark-mode');
+    root.classList.toggle('dark', isDark);
+    document.getElementById('theme-toggle-landing')?.setAttribute('aria-pressed', String(isDark));
 }
 
 // Pre-paint sync from localStorage so first frame matches.
@@ -166,16 +169,39 @@ Alpine.data('lightbox', () => ({
     open: false,
     src: '',
     title: '',
-    show(src, title) {
+    opener: null,
+    show(src, title, opener) {
+        this.opener = opener || document.activeElement;
         this.src = src;
         this.title = title || '';
         this.open = true;
         document.body.style.overflow = 'hidden';
+        // Wait for x-show/x-transition to make the dialog focusable.
+        this.$nextTick(() => setTimeout(() => this.$refs.close?.focus(), 50));
     },
     close() {
+        if (!this.open) return;
         this.open = false;
         this.src = '';
         document.body.style.overflow = '';
+        this.opener?.focus();
+        this.opener = null;
+    },
+    // Keep Tab / Shift+Tab inside the dialog while it is open.
+    trap(e) {
+        const items = [...this.$refs.dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+            .filter(el => !el.disabled && el.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (!items.includes(active) || (e.shiftKey && active === first)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+        } else if (!e.shiftKey && active === last) {
+            e.preventDefault();
+            first.focus();
+        }
     },
 }));
 
@@ -214,17 +240,34 @@ async function setupLenis() {
         requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
+    lenisInstance = lenis;
+}
 
-    // Hook in-page anchor scrolls.
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', (e) => {
-            const href = a.getAttribute('href');
-            if (!href || href === '#') return;
-            const target = document.querySelector(href);
-            if (!target) return;
-            e.preventDefault();
-            lenis.scrollTo(target, { offset: -72 });
-        });
+let lenisInstance = null;
+
+// In-page links (`#id` or `?subject=x#id` on this page): scroll without a reload,
+// prefill the contact subject, keep the URL shareable. Never calls querySelector
+// on user-controlled strings, so odd hrefs cannot throw.
+function setupAnchorLinks() {
+    document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('.landing a[href]');
+        if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+        let url;
+        try { url = new URL(a.getAttribute('href'), window.location.href); } catch { return; }
+        if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || url.hash.length < 2) return;
+        let id;
+        try { id = decodeURIComponent(url.hash.slice(1)); } catch { return; }
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        prefillSubject(url.searchParams.get('subject'));
+        history.pushState(null, '', url.search + url.hash);
+        if (lenisInstance) {
+            lenisInstance.scrollTo(target, { offset: -72 });
+        } else {
+            target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
     });
 }
 
@@ -278,18 +321,36 @@ async function setupHeroParticles() {
 }
 
 // Prefill contact subject from query string.
-function setupSubjectPrefill() {
-    const params = new URLSearchParams(window.location.search);
-    const subject = params.get('subject');
+function prefillSubject(subject, overwrite = true) {
     if (!subject) return;
     const input = document.querySelector('#ContactForm input[name="subject"]');
-    if (input && !input.value) input.value = subject;
+    if (input && (overwrite || !input.value)) {
+        input.value = subject;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+}
+
+function setupSubjectPrefill() {
+    prefillSubject(new URLSearchParams(window.location.search).get('subject'), false);
+}
+
+// Pause CSS animations in sections that are off-screen (blobs, ping, pulse...).
+function setupOffscreenPause() {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            entry.target.toggleAttribute('data-offscreen', !entry.isIntersecting);
+        });
+    }, { rootMargin: '100px 0px' });
+    document.querySelectorAll('.landing section').forEach(s => observer.observe(s));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     setupThemeToggle();
     setupReveals();
     setupSubjectPrefill();
+    setupAnchorLinks();
+    setupOffscreenPause();
     setupLenis();
     setupHeroParticles();
 });

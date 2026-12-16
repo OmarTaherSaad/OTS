@@ -18,7 +18,7 @@
         {{ $testimonial['quote'] }}
     </p>
     <div class="flex items-center gap-3 pt-4 border-t border-ink-100 dark:border-ink-800">
-        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-bold ring-2 ring-white dark:ring-ink-900">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-700 to-accent-700 flex items-center justify-center text-white font-bold ring-2 ring-white dark:ring-ink-900">
             {{ strtoupper(substr($testimonial['name'], 0, 1)) }}
         </div>
         <div>

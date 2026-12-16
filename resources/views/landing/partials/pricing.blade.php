@@ -18,7 +18,7 @@
 
         <p class="text-center text-sm text-ink-500 dark:text-ink-400 reveal" style="margin-top: 5rem;">
             Need something different?
-            <a href="#contact" class="font-bold text-brand-500 hover:text-accent-500 underline underline-offset-4">Let's chat about a custom scope.</a>
+            <a href="#contact" class="font-bold text-brand-700 dark:text-brand-400 hover:text-accent-700 dark:hover:text-accent-400 underline underline-offset-4">Let's chat about a custom scope.</a>
         </p>
     </div>
 </section>

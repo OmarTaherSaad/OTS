@@ -29,6 +29,7 @@
                 <img src="{{ Storage::url('assets/images/logo.png') }}"
                      alt="Omar Taher Saad"
                      style="background:#fff;"
+                     width="36" height="36"
                      class="h-9 w-9 rounded-full object-contain p-1 ring-1 ring-ink-200 dark:ring-white/30">
             </a>
 
@@ -50,7 +51,7 @@
                            :class="active === '{{ $key }}'
                                ? 'text-ink-900 dark:text-white'
                                : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'"
-                           class="grid place-items-center px-3.5 py-2 rounded-full text-sm font-semibold transition-colors focus-ring no-underline leading-none"
+                           class="grid place-items-center px-3.5 py-2 min-h-11 rounded-full text-sm font-semibold transition-colors focus-ring no-underline leading-none"
                            style="margin:0;">
                             {{ $link['label'] }}
                         </a>
@@ -64,7 +65,8 @@
                     type="button"
                     id="theme-toggle-landing"
                     aria-label="Toggle dark mode"
-                    class="inline-flex items-center justify-center w-10 h-10 rounded-full text-ink-700 dark:text-ink-100 hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors focus-ring">
+                    aria-pressed="false"
+                    class="inline-flex items-center justify-center w-11 h-11 rounded-full text-ink-700 dark:text-ink-100 hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors focus-ring">
                     <svg class="w-5 h-5 dark:hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M21.64 13a1 1 0 00-1.05-.14 8.05 8.05 0 01-3.37.73 8.15 8.15 0 01-8.14-8.1 8.59 8.59 0 01.25-2A1 1 0 008 2.36a10.14 10.14 0 1014 11.69 1 1 0 00-.36-1.05z"/>
                     </svg>
@@ -76,13 +78,13 @@
                 {{-- Auth-aware CTA --}}
                 @auth
                     <a href="{{ route('users.home') }}"
-                       class="hidden sm:inline-flex items-center px-4 h-10 rounded-full text-sm font-bold bg-ink-900 dark:bg-ink-50 text-white dark:text-ink-900 hover:bg-brand-500 dark:hover:bg-brand-500 dark:hover:text-white transition-colors focus-ring no-underline">
+                       class="hidden sm:inline-flex items-center px-4 h-11 rounded-full text-sm font-bold bg-ink-900 dark:bg-ink-50 text-white dark:text-ink-900 hover:bg-brand-700 dark:hover:bg-brand-700 dark:hover:text-white transition-colors focus-ring no-underline">
                         Dashboard
                     </a>
                 @else
                     <a href="#contact"
                        @click="active = 'contact'"
-                       class="hidden sm:inline-flex items-center px-4 h-10 rounded-full text-sm font-bold bg-gradient-to-r from-brand-500 to-accent-500 text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all focus-ring no-underline">
+                       class="hidden sm:inline-flex items-center px-4 h-11 rounded-full text-sm font-bold bg-gradient-to-r from-brand-700 to-accent-700 text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all focus-ring no-underline">
                         Hire Me
                     </a>
                 @endauth
@@ -93,7 +95,7 @@
                     @click="open = !open"
                     aria-label="Toggle menu"
                     :aria-expanded="open"
-                    class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink-700 dark:text-ink-100 hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors focus-ring">
+                    class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-ink-700 dark:text-ink-100 hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors focus-ring">
                     <svg x-show="!open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <path d="M4 7h16M4 12h16M4 17h16"/>
                     </svg>
@@ -135,7 +137,7 @@
                 @else
                     <li class="mt-1">
                         <a href="#contact" @click="open = false; active = 'contact'"
-                           class="block px-4 py-3 rounded-2xl text-base font-bold bg-gradient-to-r from-brand-500 to-accent-500 text-white text-center shadow-md no-underline">
+                           class="block px-4 py-3 rounded-2xl text-base font-bold bg-gradient-to-r from-brand-700 to-accent-700 text-white text-center shadow-md no-underline">
                             Hire Me
                         </a>
                     </li>

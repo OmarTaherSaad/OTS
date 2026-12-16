@@ -119,17 +119,21 @@
 }
 
 @layer components {
+  /* Light surfaces use the 700 stops (>= 4.8:1 on ink-50). Dark surfaces
+     (dark mode, hero, contact) use the bright 500 stops. Static: no infinite animation. */
   .landing .gradient-text {
-    background-image: linear-gradient(
-      135deg,
-      var(--color-brand-500),
-      var(--color-accent-500)
-    );
-    background-size: 200% 200%;
+    --gt-from: var(--color-brand-700);
+    --gt-to: var(--color-accent-700);
+    background-image: linear-gradient(135deg, var(--gt-from), var(--gt-to));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: var(--animate-gradient);
+  }
+  .dark .landing .gradient-text,
+  .landing #home .gradient-text,
+  .landing #contact .gradient-text {
+    --gt-from: var(--color-brand-500);
+    --gt-to: var(--color-accent-500);
   }
 
   .landing .gradient-border {
@@ -165,15 +169,15 @@
     filter: blur(60px);
     opacity: 0.65;
     pointer-events: none;
-    will-change: transform;
   }
 
-  .landing .reveal {
+  /* Hidden only when JS is running (html.js), so no-JS visitors still see content. */
+  .js .landing .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.7s ease, transform 0.7s ease;
   }
-  .landing .reveal.is-visible {
+  .js .landing .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
@@ -181,8 +185,17 @@
   .landing .marquee-track {
     animation: var(--animate-marquee);
   }
-  .landing .marquee-wrapper:hover .marquee-track {
+  .landing .marquee-wrapper:hover .marquee-track,
+  .landing .marquee-wrapper:focus-within .marquee-track,
+  .landing .marquee-wrapper.is-paused .marquee-track {
     animation-play-state: paused;
+  }
+
+  /* Sections scrolled out of view stop animating (toggled by landing.js). */
+  .landing section[data-offscreen] *,
+  .landing section[data-offscreen] *::before,
+  .landing section[data-offscreen] *::after {
+    animation-play-state: paused !important;
   }
 
   .landing .tilt {

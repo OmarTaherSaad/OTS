@@ -30,7 +30,7 @@
                     type="button"
                     @click="scrollBy(-1)"
                     aria-label="Previous testimonial"
-                    class="w-11 h-11 rounded-full bg-white dark:bg-ink-900 ring-1 ring-ink-200 dark:ring-ink-700 hover:ring-brand-500 hover:bg-brand-500 hover:text-white transition-all focus-ring">
+                    class="w-11 h-11 rounded-full bg-white dark:bg-ink-900 ring-1 ring-ink-200 dark:ring-ink-700 hover:ring-brand-700 hover:bg-brand-700 hover:text-white transition-all focus-ring">
                     <svg class="w-5 h-5 mx-auto" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M9.7 16.7a1 1 0 01-1.4 0l-6-6a1 1 0 010-1.4l6-6a1 1 0 011.4 1.4L5.4 9H17a1 1 0 110 2H5.4l4.3 4.3a1 1 0 010 1.4z"/>
                     </svg>
@@ -39,7 +39,7 @@
                     type="button"
                     @click="scrollBy(1)"
                     aria-label="Next testimonial"
-                    class="w-11 h-11 rounded-full bg-white dark:bg-ink-900 ring-1 ring-ink-200 dark:ring-ink-700 hover:ring-brand-500 hover:bg-brand-500 hover:text-white transition-all focus-ring">
+                    class="w-11 h-11 rounded-full bg-white dark:bg-ink-900 ring-1 ring-ink-200 dark:ring-ink-700 hover:ring-brand-700 hover:bg-brand-700 hover:text-white transition-all focus-ring">
                     <svg class="w-5 h-5 mx-auto" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L14.6 11H3a1 1 0 110-2h11.6l-4.3-4.3a1 1 0 010-1.4z"/>
                     </svg>

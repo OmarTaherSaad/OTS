@@ -17,7 +17,7 @@
                         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br {{ $from }} {{ $to }} text-white text-2xl shadow-lg mb-5 group-hover:rotate-6 transition-transform duration-500">
                             <span class="{{ $service['icon'] }}"></span>
                         </div>
-                        <h3 class="text-xl font-extrabold mb-3 group-hover:text-brand-500 transition-colors">{{ $service['title'] }}</h3>
+                        <h3 class="text-xl font-extrabold mb-3 group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">{{ $service['title'] }}</h3>
                         <p class="text-sm text-ink-600 dark:text-ink-300 leading-relaxed">{{ $service['desc'] }}</p>
                     </article>
                 </div>

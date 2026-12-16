@@ -8,7 +8,7 @@
         'API Integrations Expert',
     ];
 @endphp
-<section id="home" class="relative min-h-screen flex items-center overflow-hidden mesh-bg text-white">
+<section id="home" class="relative min-h-screen supports-[height:100svh]:min-h-svh flex items-center overflow-hidden mesh-bg text-white">
     {{-- Animated blobs --}}
     <div class="blob w-[34rem] h-[34rem] bg-brand-500/55 top-[-8rem] left-[-8rem] animate-blob" style="animation-delay: 0s;"></div>
     <div class="blob w-[28rem] h-[28rem] bg-accent-500/45 top-[20%] right-[-6rem] animate-blob" style="animation-delay: -6s;"></div>
@@ -43,7 +43,8 @@
 
                 <div class="text-xl sm:text-2xl md:text-3xl font-bold mb-8 min-h-[2.5rem]"
                      x-data="typewriter({phrases: {{ json_encode($phrases) }} })">
-                    <span x-text="text"></span><span class="inline-block w-[3px] h-[1em] align-[-0.15em] bg-accent-500 ml-1 animate-pulse"></span>
+                    <span class="sr-only">{{ implode(', ', $phrases) }}</span>
+                    <span aria-hidden="true" x-text="text"></span><span aria-hidden="true" class="inline-block w-[3px] h-[1em] align-[-0.15em] bg-accent-500 ml-1 animate-pulse"></span>
                 </div>
 
                 <p class="text-lg text-white/80 max-w-2xl mb-10 leading-relaxed">
@@ -60,7 +61,7 @@
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L14.6 11H3a1 1 0 110-2h11.6l-4.3-4.3a1 1 0 010-1.4z"/>
                         </svg>
                     </x-landing.gradient-button>
-                    <x-landing.gradient-button href="#pricing" variant="outline" size="lg">
+                    <x-landing.gradient-button href="?subject=Discovery+call#contact" variant="outline" size="lg">
                         Book a Call
                     </x-landing.gradient-button>
                 </div>
@@ -92,7 +93,7 @@
                             <span class="w-3 h-3 rounded-full bg-red-400"></span>
                             <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
                             <span class="w-3 h-3 rounded-full bg-green-400"></span>
-                            <span class="ml-auto text-xs text-white/40 font-mono">~/ots.php</span>
+                            <span class="ml-auto text-xs text-white/60 font-mono">~/ots.php</span>
                         </div>
                         <pre class="font-mono text-sm leading-relaxed text-white/90 overflow-x-auto"><code><span class="text-brand-300">namespace</span> <span class="text-accent-300">Omar\Backend</span>;
 
@@ -111,7 +112,7 @@
             </div>
         </div>
 
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/50 text-xs flex flex-col items-center gap-2">
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 text-xs flex flex-col items-center gap-2">
             <span class="uppercase tracking-widest">Scroll</span>
             <svg class="w-4 h-4 animate-bounce" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M10 16a1 1 0 01-.7-.3l-6-6a1 1 0 011.4-1.4L10 13.6l5.3-5.3a1 1 0 011.4 1.4l-6 6a1 1 0 01-.7.3z"/>

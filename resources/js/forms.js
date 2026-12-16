@@ -10,13 +10,13 @@ $(document).on("blur", "input:not([type=submit]), textarea", function () {
     var inputValue = $(this).val();
     //If Invalid input
     if ($(this).is(":invalid") && inputValue !== "") {
-        $(this).addClass('invalid');
+        $(this).addClass('invalid').attr('aria-invalid', 'true');
     } else if (inputValue === "") { //If Empty
-        $(this).removeClass('filled invalid');
+        $(this).removeClass('filled invalid').removeAttr('aria-invalid');
         $(this).parents('.form-group').removeClass('focused');
     } else {
         $(this).addClass('filled');
-        $(this).removeClass('invalid');
+        $(this).removeClass('invalid').attr('aria-invalid', 'false');
     }
 });
 
@@ -32,6 +32,10 @@ $(document).on("blur", "input:not([type=submit]), textarea", function () {
           if (form.checkValidity() === false) {
             event.preventDefault();
             event.stopPropagation();
+            // Expose invalid fields to assistive tech and move focus to the first one.
+            var invalid = form.querySelectorAll(':invalid');
+            invalid.forEach(function (el) { el.setAttribute('aria-invalid', 'true'); });
+            if (invalid.length) invalid[0].focus();
           }
           form.classList.add('was-validated');
         }, false);

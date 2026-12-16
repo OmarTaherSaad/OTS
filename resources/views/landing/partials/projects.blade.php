@@ -20,10 +20,11 @@
                 <button
                     type="button"
                     @click="active = cat"
+                    :aria-pressed="active === cat"
                     :class="active === cat
-                        ? 'bg-gradient-to-r from-brand-500 to-accent-500 text-white shadow-lg shadow-brand-500/30'
+                        ? 'bg-gradient-to-r from-brand-700 to-accent-700 text-white shadow-lg shadow-brand-500/30'
                         : 'bg-white dark:bg-ink-900 ring-1 ring-ink-200 dark:ring-ink-700 text-ink-700 dark:text-ink-200 hover:bg-ink-50 dark:hover:bg-ink-800'"
-                    class="px-5 py-2 rounded-full text-sm font-semibold transition-all focus-ring"
+                    class="px-5 py-2 min-h-11 rounded-full text-sm font-semibold transition-all focus-ring"
                     x-text="cat"></button>
             </template>
         </div>
@@ -36,7 +37,7 @@
                     class="reveal group relative rounded-3xl overflow-hidden bg-white dark:bg-ink-900 ring-1 ring-ink-200 dark:ring-ink-700 hover:ring-brand-500/40 transition-all hover:-translate-y-2 hover:shadow-2xl">
                     <button
                         type="button"
-                        @click="show('{{ $project['img'] }}', '{{ addslashes($project['title']) }}')"
+                        @click="show('{{ $project['img'] }}', '{{ addslashes($project['title']) }}', $el)"
                         class="block w-full aspect-[4/3] overflow-hidden bg-ink-100 dark:bg-ink-800 focus-ring">
                         <img
                             src="{{ $project['img_progressive'] }}"
@@ -44,7 +45,7 @@
                             alt="{{ $project['title'] }}"
                             loading="lazy"
                             decoding="async"
-                            onload="this.src=this.dataset.full"
+                            onload="this.onload=null;this.src=this.dataset.full"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     </button>
 
@@ -52,15 +53,15 @@
                         <div class="flex items-start justify-between gap-3 mb-2">
                             <h3 class="text-lg font-extrabold leading-snug">{{ $project['title'] }}</h3>
                             @if (!array_key_exists('link', $project))
-                                <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] uppercase tracking-widest font-bold bg-ink-100 dark:bg-ink-800 text-ink-500 dark:text-ink-400">
+                                <span class="shrink-0 px-2 py-0.5 rounded-full text-xs uppercase tracking-widest font-bold bg-ink-100 dark:bg-ink-800 text-ink-500 dark:text-ink-400">
                                     Confidential
                                 </span>
                             @endif
                         </div>
-                        <div class="text-xs text-brand-500 font-semibold uppercase tracking-widest mb-4">{{ $project['category'] }}</div>
+                        <div class="text-xs text-brand-700 dark:text-brand-400 font-semibold uppercase tracking-widest mb-4">{{ $project['category'] }}</div>
                         @if (array_key_exists('link', $project))
                             <a href="{{ $project['link'] }}" target="_blank" rel="noopener"
-                               class="inline-flex items-center gap-1 text-sm font-bold text-ink-900 dark:text-ink-50 hover:text-brand-500 transition-colors focus-ring">
+                               class="inline-flex items-center gap-1 min-h-11 text-sm font-bold text-ink-900 dark:text-ink-50 hover:text-brand-700 dark:hover:text-brand-400 transition-colors focus-ring">
                                 Visit site
                                 <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path d="M11 3a1 1 0 100 2h2.6L6.3 12.3a1 1 0 101.4 1.4L15 6.4V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
@@ -68,7 +69,7 @@
                                 </svg>
                             </a>
                         @else
-                            <span class="text-sm italic text-ink-400">Available on request</span>
+                            <span class="text-sm italic text-ink-500 dark:text-ink-400">Available on request</span>
                         @endif
                     </div>
                 </article>
