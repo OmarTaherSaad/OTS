@@ -20,6 +20,7 @@ Route::get('lang/{locale}', [App\Http\Controllers\MainController::class, 'langCh
 
 
 Route::get('', [App\Http\Controllers\MainController::class, 'index'])->name('index');
+Route::get('pricing', [App\Http\Controllers\MainController::class, 'pricing'])->name('pricing');
 
 //Legal Pages
 Route::get('privacy-policy', [App\Http\Controllers\MainController::class, 'privacyPolicy'])->name('privacy-policy');

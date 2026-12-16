@@ -136,23 +136,11 @@
             </div>
         </div>
 
-        {{-- Education --}}
-        <div class="reveal mt-10">
-            <div class="relative rounded-2xl p-5 bg-gradient-to-br from-brand-500/5 via-transparent to-accent-500/5 ring-1 ring-ink-200 dark:ring-ink-700 flex flex-col sm:flex-row sm:items-center gap-4">
-                <div class="inline-flex shrink-0 items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-brand-500/10 text-brand-700 dark:text-brand-300 ring-1 ring-brand-500/20 w-fit">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path d="M10.4 1.2a1 1 0 00-.8 0L1 5l9 4 9-4-8.6-3.8zM1 7.5V13a1 1 0 00.5.9c1 .6 4 2.1 8.5 2.1s7.5-1.5 8.5-2.1A1 1 0 0019 13V7.5l-9 4-9-4z"/>
-                    </svg>
-                    Education
-                </div>
-                <div class="min-w-0 flex-1">
-                    <h3 class="text-sm sm:text-base font-extrabold leading-tight">{{ $education['degree'] }}</h3>
-                    @if (!empty($education['university']))
-                        <p class="text-xs text-ink-600 dark:text-ink-300 mt-0.5">{{ $education['university'] }}</p>
-                    @endif
-                    <p class="text-xs text-ink-600 dark:text-ink-300 mt-0.5">{{ $education['duration'] }}</p>
-                </div>
-            </div>
-        </div>
+        {{-- Education: one muted line, not a section --}}
+        <p class="reveal mt-8 text-center text-sm text-ink-600 dark:text-ink-300">
+            <span class="font-semibold">Education:</span>
+            {{ $education['degree'] }}@if (!empty($education['university'])), {{ $education['university'] }}@endif
+            ({{ $education['duration'] }})
+        </p>
     </div>
 </section>

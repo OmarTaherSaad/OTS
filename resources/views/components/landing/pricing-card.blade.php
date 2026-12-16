@@ -21,16 +21,17 @@
     </p>
     <div class="mb-6">
         @if ($isCustom)
-            <div class="text-4xl font-extrabold">Let's talk</div>
-            <div class="text-sm mt-1 {{ $highlighted ? 'text-ink-300' : 'text-ink-500 dark:text-ink-400' }}">Custom scoping</div>
+            <div class="text-3xl font-extrabold leading-tight">{{ $package['price_label'] ?? 'Custom quote' }}</div>
+            <div class="text-sm mt-1 {{ $highlighted ? 'text-ink-300' : 'text-ink-500 dark:text-ink-400' }}">{{ $package['period'] === 'month' ? 'Monthly rate set after scoping' : 'Priced per scope' }}</div>
         @else
             <div class="flex items-end gap-1">
-                <span class="text-sm font-semibold pb-2">$</span>
+                <span class="text-sm pb-2 {{ $highlighted ? 'text-ink-300' : 'text-ink-500 dark:text-ink-400' }}">From&nbsp;$</span>
                 <span class="text-5xl font-extrabold tracking-tight">{{ $package['price_usd'] }}</span>
                 <span class="text-sm pb-2 {{ $highlighted ? 'text-ink-300' : 'text-ink-500 dark:text-ink-400' }}">
-                    /{{ $package['period'] }}
+                    / {{ $package['period'] }}
                 </span>
             </div>
+            <div class="text-sm mt-1 {{ $highlighted ? 'text-ink-300' : 'text-ink-500 dark:text-ink-400' }}">Fixed scope, fixed price</div>
         @endif
     </div>
     <ul class="flex-1 space-y-3 mb-8">

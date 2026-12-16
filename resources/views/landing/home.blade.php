@@ -19,8 +19,7 @@
         @if (config('app.landing_show_testimonials'))
             @include('landing.partials.testimonials')
         @endif
-        @include('landing.partials.pricing')
-        @include('landing.partials.retainer')
+        @include('landing.partials.pricing-teaser')
         @include('landing.partials.contact')
         @include('landing.partials.footer')
     </div>

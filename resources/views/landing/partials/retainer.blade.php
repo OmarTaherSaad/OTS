@@ -17,8 +17,8 @@
         </div>
 
         <p class="text-center text-sm text-ink-500 dark:text-ink-400 reveal" style="margin-top: 5rem;">
-            Different hours or scope?
-            <a href="#contact" class="font-bold text-brand-700 dark:text-brand-400 hover:text-accent-700 dark:hover:text-accent-400 underline underline-offset-4">Tell me what you need.</a>
+            Need different hours?
+            <a href="?subject=Custom+retainer#contact" class="font-bold text-brand-700 dark:text-brand-400 hover:text-accent-700 dark:hover:text-accent-400 underline underline-offset-4">Say so in the form below.</a>
         </p>
     </div>
 </section>

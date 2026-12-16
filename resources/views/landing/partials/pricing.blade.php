@@ -8,7 +8,7 @@
         <x-landing.section-heading
             eyebrow="Pricing"
             title="Straightforward <span class='gradient-text'>packages</span>"
-            subtitle="Per-project pricing. No hidden fees. Custom scopes welcome — just ask." />
+            subtitle="Prices are starting points for the scope listed. The final fixed quote follows a short discovery call." />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 items-stretch mt-12">
             @foreach ($packages as $package)
@@ -17,8 +17,8 @@
         </div>
 
         <p class="text-center text-sm text-ink-500 dark:text-ink-400 reveal" style="margin-top: 5rem;">
-            Need something different?
-            <a href="#contact" class="font-bold text-brand-700 dark:text-brand-400 hover:text-accent-700 dark:hover:text-accent-400 underline underline-offset-4">Let's chat about a custom scope.</a>
+            Scope not listed?
+            <a href="?subject=Custom+scope#contact" class="font-bold text-brand-700 dark:text-brand-400 hover:text-accent-700 dark:hover:text-accent-400 underline underline-offset-4">Describe it in the form below.</a>
         </p>
     </div>
 </section>

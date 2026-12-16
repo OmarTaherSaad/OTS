@@ -31,7 +31,7 @@
                         </div>
                         <div>
                             <h3 class="text-2xl font-extrabold">Omar Taher Saad</h3>
-                            <p class="text-sm text-ink-500 dark:text-ink-300 mb-3">Senior Backend Engineer · Foodics</p>
+                            <p class="text-sm text-ink-500 dark:text-ink-300 mb-3">Senior Backend Engineer · Toters</p>
                             <a href="{{ config('ots.social-media.linkedin') }}"
                                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold bg-brand-500/10 text-brand-700 dark:text-brand-300 hover:bg-brand-700 hover:text-white transition-colors focus-ring"
                                target="_blank" rel="noopener">
@@ -120,8 +120,8 @@
                             <p>
                                 I'm <strong>Omar Taher Saad</strong> — Senior Backend Engineer with
                                 <strong>8+ years</strong> designing and building scalable, production-grade systems.
-                                Currently at <strong>Foodics</strong>, evolving high-traffic multi-tenant
-                                infrastructure for merchants across MENA.
+                                Currently at <strong>Toters</strong>, owning the retail commission rules
+                                engine of a high-traffic delivery platform.
                             </p>
                             <p>
                                 My background is rooted in <strong>software architecture, Domain-Driven Design and

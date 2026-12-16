@@ -49,8 +49,8 @@
 
                 <p class="text-lg text-white/80 max-w-2xl mb-10 leading-relaxed">
                     8+ years designing scalable, production-grade backends. Currently at
-                    <strong class="text-white">Foodics</strong>, building high-traffic multi-tenant systems
-                    with Laravel, DDD and TDD. FinTech background — PCI-DSS, Central Bank approvals,
+                    <strong class="text-white">Toters</strong>, owning the retail commission engine
+                    of a high-traffic delivery platform with Laravel, DDD and TDD. FinTech background — PCI-DSS, Central Bank approvals,
                     EGP&nbsp;1B+&nbsp;processed.
                 </p>
 

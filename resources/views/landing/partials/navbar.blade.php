@@ -1,18 +1,21 @@
 @php
+    $onHome = request()->routeIs('index');
+    $base = $onHome ? '' : route('index');
     $sectionLinks = array_values(array_filter([
-        ['href' => '#about', 'label' => 'About'],
-        ['href' => '#experience', 'label' => 'Experience'],
-        ['href' => '#service', 'label' => 'Services'],
-        ['href' => '#work', 'label' => 'Work'],
+        ['href' => $base.'#about', 'label' => 'About'],
+        ['href' => $base.'#experience', 'label' => 'Experience'],
+        ['href' => $base.'#service', 'label' => 'Services'],
+        ['href' => $base.'#work', 'label' => 'Work'],
         config('app.landing_show_testimonials')
-            ? ['href' => '#testimonials', 'label' => 'Reviews']
+            ? ['href' => $base.'#testimonials', 'label' => 'Reviews']
             : null,
-        ['href' => '#pricing', 'label' => 'Pricing'],
-        ['href' => '#contact', 'label' => 'Contact'],
+        ['href' => route('pricing'), 'label' => 'Pricing', 'key' => 'pricing'],
+        ['href' => $base.'#contact', 'label' => 'Contact', 'key' => 'contact'],
     ]));
 @endphp
 <header
     x-data="landingNav"
+    x-init="active = '{{ $onHome ? 'home' : 'pricing' }}'"
     @scroll.window="scrolled = window.scrollY > 24"
     class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
     :class="scrolled ? 'py-2' : 'py-4'">
@@ -23,7 +26,7 @@
             aria-label="Primary">
 
             {{-- Logo --}}
-            <a href="#home"
+            <a href="{{ $base }}#home"
                class="flex items-center gap-2.5 shrink-0 rounded-full pl-1 pr-3 py-1 hover:bg-ink-100/60 dark:hover:bg-ink-800/60 transition-colors focus-ring"
                aria-label="Omar Taher Saad — Home">
                 <img src="{{ Storage::url('assets/images/logo.png') }}"
@@ -43,7 +46,7 @@
                     style="transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), width 350ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;"
                     :style="indicatorStyle"></span>
                 @foreach ($sectionLinks as $link)
-                    @php $key = trim($link['href'], '#'); @endphp
+                    @php $key = $link['key'] ?? ltrim(strrchr($link['href'], '#'), '#'); @endphp
                     <li class="relative z-10 flex items-stretch">
                         <a href="{{ $link['href'] }}"
                            data-section="{{ $key }}"
@@ -82,7 +85,7 @@
                         Dashboard
                     </a>
                 @else
-                    <a href="#contact"
+                    <a href="{{ $base }}#contact"
                        @click="active = 'contact'"
                        class="hidden sm:inline-flex items-center px-4 h-11 rounded-full text-sm font-bold bg-gradient-to-r from-brand-700 to-accent-700 text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all focus-ring no-underline">
                         Hire Me
@@ -116,7 +119,7 @@
             class="lg:hidden mt-2 rounded-3xl bg-white/95 dark:bg-ink-950/95 ring-1 ring-ink-200 dark:ring-ink-800 shadow-2xl backdrop-blur-xl p-3">
             <ul class="flex flex-col gap-1">
                 @foreach ($sectionLinks as $link)
-                    @php $key = trim($link['href'], '#'); @endphp
+                    @php $key = $link['key'] ?? ltrim(strrchr($link['href'], '#'), '#'); @endphp
                     <li>
                         <a href="{{ $link['href'] }}" @click="open = false; active = '{{ $key }}'"
                            :class="active === '{{ $key }}'
@@ -136,7 +139,7 @@
                     </li>
                 @else
                     <li class="mt-1">
-                        <a href="#contact" @click="open = false; active = 'contact'"
+                        <a href="{{ $base }}#contact" @click="open = false; active = 'contact'"
                            class="block px-4 py-3 rounded-2xl text-base font-bold bg-gradient-to-r from-brand-700 to-accent-700 text-white text-center shadow-md no-underline">
                             Hire Me
                         </a>

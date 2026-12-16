@@ -159,7 +159,31 @@ class MainController extends Controller
             ],
         ];
 
-        $packages = [
+        $packages = $this->packages();
+        $retainers = $this->retainers();
+
+        $payload = [
+            'skills' => $skills,
+            'services' => $services,
+            'projects' => $projects,
+            'languages' => $languages,
+            'logos' => $logos,
+            'testimonials' => $testimonials,
+            'packages' => $packages,
+            'retainers' => $retainers,
+            'experiences' => $experiences,
+            'education' => $education,
+        ];
+
+        $view = config('app.landing_v2') ? 'landing.home' : 'home';
+        return view($view, $payload);
+    }
+
+
+
+    private function packages(): array
+    {
+        return [
             [
                 'name' => 'Starter',
                 'price_usd' => 500,
@@ -213,6 +237,7 @@ class MainController extends Controller
             [
                 'name' => 'Enterprise',
                 'price_usd' => null,
+                'price_label' => 'Custom quote',
                 'period' => 'custom',
                 'tagline' => 'Complex systems, custom integrations, ongoing partnership.',
                 'features' => [
@@ -224,35 +249,38 @@ class MainController extends Controller
                     'Dedicated communication channel',
                     'Long-term collaboration',
                 ],
-                'cta' => 'Talk to me',
+                'cta' => 'Request a quote',
                 'highlighted' => false,
             ],
         ];
+    }
 
-        $retainers = [
+    private function retainers(): array
+    {
+        return [
             [
                 'name' => 'Maintenance',
                 'price_usd' => null,
+                'price_label' => '10–20 hrs / month',
                 'period' => 'month',
                 'tagline' => 'Keep things running — bug fixes, monitoring, and small updates.',
                 'features' => [
-                    '~10–20 hours per month',
                     'Bug fixes + dependency updates',
                     'Uptime + error monitoring',
                     'Small content / copy tweaks',
                     'Async communication (email / Slack)',
                     'Monthly health report',
                 ],
-                'cta' => 'Talk to me',
+                'cta' => 'Start maintenance',
                 'highlighted' => false,
             ],
             [
                 'name' => 'Part-time',
                 'price_usd' => null,
+                'price_label' => '40–80 hrs / month',
                 'period' => 'month',
                 'tagline' => 'Treat me as part of your team — ongoing feature work and system ownership.',
                 'features' => [
-                    '~40–80 hours per month',
                     'New features + iterations',
                     'Architecture + code review',
                     'Integrations + automation work',
@@ -260,29 +288,19 @@ class MainController extends Controller
                     'Direct line during business hours',
                     'Priority over maintenance clients',
                 ],
-                'cta' => 'Talk to me',
+                'cta' => 'Book part-time',
                 'highlighted' => true,
             ],
         ];
-
-        $payload = [
-            'skills' => $skills,
-            'services' => $services,
-            'projects' => $projects,
-            'languages' => $languages,
-            'logos' => $logos,
-            'testimonials' => $testimonials,
-            'packages' => $packages,
-            'retainers' => $retainers,
-            'experiences' => $experiences,
-            'education' => $education,
-        ];
-
-        $view = config('app.landing_v2') ? 'landing.home' : 'home';
-        return view($view, $payload);
     }
 
-
+    public function pricing()
+    {
+        return view('landing.pricing', [
+            'packages' => $this->packages(),
+            'retainers' => $this->retainers(),
+        ]);
+    }
 
     public function langChange(String $locale)
     {
