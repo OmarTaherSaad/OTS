@@ -1,6 +1,7 @@
 @php
     $onHome = request()->routeIs('index');
     $base = $onHome ? '' : route('index');
+    $activeKey = $onHome ? 'home' : (request()->routeIs('projects.ship-to-post') ? 'ship-to-post' : 'pricing');
     $sectionLinks = array_values(array_filter([
         ['href' => $base.'#about', 'label' => 'About'],
         ['href' => $base.'#experience', 'label' => 'Experience'],
@@ -10,12 +11,13 @@
             ? ['href' => $base.'#testimonials', 'label' => 'Reviews']
             : null,
         ['href' => route('pricing'), 'label' => 'Pricing', 'key' => 'pricing'],
+        ['href' => route('projects.ship-to-post'), 'label' => 'Ship-to-post', 'key' => 'ship-to-post'],
         ['href' => $base.'#contact', 'label' => 'Contact', 'key' => 'contact'],
     ]));
 @endphp
 <header
     x-data="landingNav"
-    x-init="active = '{{ $onHome ? 'home' : 'pricing' }}'"
+    x-init="active = '{{ $activeKey }}'"
     @scroll.window="scrolled = window.scrollY > 24"
     class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
     :class="scrolled ? 'py-2' : 'py-4'">

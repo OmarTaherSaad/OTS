@@ -6,7 +6,7 @@ They stay local at `~/.claude/projects/-Users-ots-Documents-Projects-Personal-OT
 
 Read `AGENTS.md` first for stable facts. This file covers history and open items.
 
-Last updated: 2026-12-16.
+Last updated: 2026-12-19.
 
 ## Open items (start here)
 
@@ -76,3 +76,7 @@ Last updated: 2026-12-16.
 - Misc: image width/height, 44px targets, no 10/11px text, `min-h-svh`, "8+ years", single "24 hours" line. "Book a Call" now goes to `#contact` with subject "Discovery call".
 - Tests: `tests/Feature/LandingPageTest.php`. Gotcha: a symlinked `vendor/` in a worktree makes `Tests\` and `base_path()` resolve to the main checkout; use `cp -cR` instead.
 - Not verified: smooth Lenis scroll (Browser pane throttles rAF) and real-keyboard Tab through the modal; no Playwright installed. Logic checked via JS in the pane.
+
+### 2026-12-19 — Ship-to-post project page
+- Added `GET /projects/ship-to-post` (`projects.ship-to-post`), invokable `ShipToPostController`, view `resources/views/projects/ship-to-post.blade.php`, content in `resources/content/ship-to-post.php` (weekly updates edit this file only). Navbar link added; layout meta description now overridable via `@section('meta_description')`.
+- Tests: `tests/Feature/ShipToPostPageTest.php`. Local sandbox had PHP 8.3, so `vendor/composer/platform_check.php` was blanked locally (vendor is gitignored).

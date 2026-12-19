@@ -28,6 +28,7 @@ Canonical context for AI coding agents. Human version: `docs/GUIDE.md`. Session 
 | Contact submit | `MainController::SubmitContact`, `app/Services/ContactFormGuard.php`, `app/Services/RecaptchaVerifier.php`, `app/Mail/ContactForAdminMail.php`, `config/contact.php`, `config/captcha.php` |
 | Contact form partials | `resources/views/partials/contact-guard-fields.blade.php`, `contact-recaptcha-script.blade.php`, `resources/views/landing/partials/contact.blade.php` |
 | LinkedIn experience | `app/Services/LinkedInExperienceService.php`, `config/linkedin.php`, `app/Console/Commands/SyncLinkedInExperience.php` |
+| Ship-to-post page (`/projects/ship-to-post`) | content only: `resources/content/ship-to-post.php`; `ShipToPostController`, `resources/views/projects/ship-to-post.blade.php`. Missing required key throws. |
 | Routes | `routes/web.php` (all); `routes/console.php` (daily `linkedin:sync-experience`) |
 | Deploy | `.github/workflows/deployToProduction.yml`, `deploy.sh` |
 | Translations | `lang/en`, `lang/ar`, `lang/ar.json`; `Localization` middleware reads `session('applocale')` |
