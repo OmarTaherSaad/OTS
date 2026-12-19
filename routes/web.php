@@ -31,6 +31,9 @@ Route::prefix('freelancing')->name('freelancing')->group(function () {
     Route::get('payment-methods', [App\Http\Controllers\FreelancingController::class, 'payment_methods'])->name('payment-methods');
 });
 
+//Projects
+Route::get('projects/ship-to-post', App\Http\Controllers\ShipToPostController::class)->name('projects.ship-to-post');
+
 Route::get('media-and-interviews', [App\Http\Controllers\MainController::class, 'media'])->name('media');
 
 //Contact

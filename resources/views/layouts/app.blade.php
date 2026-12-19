@@ -18,11 +18,11 @@
     <title>{{ config('app.name') }} | @yield('title')</title>
     {{-- Meta Data --}}
     <meta name="title" content="{{ config('app.name') }} | @yield('title')">
-    <meta name="description" content="The personal website of Omar Taher Saad">
+    <meta name="description" content="@yield('meta_description', 'The personal website of Omar Taher Saad')">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="grey">
     <meta property="og:title" content="{{ config('app.name') }} | @yield('title')">
-    <meta property="og:description" content="The personal website of Omar Taher Saad">
+    <meta property="og:description" content="@yield('meta_description', 'The personal website of Omar Taher Saad')">
     <meta property="og:site_name" content="OTS - Omar Taher Saad">
     <meta property="og:type" content="website">
     <meta property="og:img" content="{{ asset('storage/assets/logo.jpg') }}">
